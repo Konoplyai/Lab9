@@ -27,7 +27,11 @@ const CATEGORY_LABELS = {
   soil: 'Ґрунти та добрива',
   tools: 'Інструменти',
   watering: 'Полив',
+  greenhouse: 'Теплиці та укриття',
 };
+
+/** Коди всіх категорій у порядку чипів (зокрема тих, де поки немає товарів). */
+export const CATEGORY_CODES = Object.keys(CATEGORY_LABELS);
 
 /** Форми слова «товар» для лічильника вибраного. */
 export const PRODUCT_FORMS = { one: 'товар', few: 'товари', many: 'товарів', other: 'товару' };

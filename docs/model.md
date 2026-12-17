@@ -7,7 +7,7 @@
 | `id` | ідентифікатор товару | ціле число | `input type="hidden"` | лише у формі редагування; призначає сервер |
 | `title` | назва товару | рядок | `input type="text"` | `required`, `minlength="3"`, `maxlength="80"` |
 | `sku` | артикул | рядок | `input type="text"` | `required`, `pattern="[A-Z]{2}-[0-9]{4}"` (дві латинські великі літери, дефіс, чотири цифри, напр. `NS-0001`), `maxlength="7"` |
-| `category` | категорія | рядок-перелік | `select` | `required`; значення: `seeds`, `seedlings`, `soil`, `tools`, `watering` |
+| `category` | категорія | рядок-перелік | `select` | `required`; значення: `seeds`, `seedlings`, `soil`, `tools`, `watering`, `greenhouse` (з ЛР 9; поки без товарів) |
 | `price` | ціна, ₴ | дробове число | `input type="number"` | `required`, `min="1"`, `max="50000"`, `step="0.01"` |
 | `stock` | кількість на складі, шт. | ціле число | `input type="number"` | `required`, `min="0"`, `max="10000"`, `step="1"` |
 | `addedAt` | дата надходження | дата (ISO `РРРР-ММ-ДД`) | `input type="date"` | `required`, `min="2020-01-01"`, `max="2026-12-31"` |
