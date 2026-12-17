@@ -37,6 +37,7 @@ writeFilterState(form, state);
 
 /** Єдина функція оновлення: обробка даних за станом і повний рендер. */
 function update() {
+  console.count('update'); // тимчасово: перевірка debounce
   const items = applyFilters(products, state);
   const hasProducts = products.length > 0;
   renderCatalog(items, list, template, window.location.href, {
