@@ -61,6 +61,11 @@ export function formatFavoritesCount(count) {
   return `У вибраному ${count} ${pluralize(count, PRODUCT_FORMS)}`;
 }
 
+/** Повідомлення про результат: 1 → «Знайдено 1 товар», 0 → «Знайдено 0 товарів». */
+export function formatFoundCount(count) {
+  return `Знайдено ${count} ${pluralize(count, PRODUCT_FORMS)}`;
+}
+
 /** Код категорії → підпис для людини; невідомий код повертається як є. */
 export function formatCategory(code) {
   return CATEGORY_LABELS[code] ?? code;

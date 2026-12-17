@@ -26,7 +26,7 @@
     <p class="favorites-counter" id="favorites-counter" aria-live="polite">У вибраному 0 товарів</p>
     <form class="site-header__search search-form" action="./index.html" method="get" role="search" aria-label="Пошук товарів">
       <label class="visually-hidden" for="site-search">Пошук товарів за назвою</label>
-      <input class="search-form__input" type="search" id="site-search" name="q" placeholder="Пошук товарів" autocomplete="off">
+      <input class="search-form__input" type="search" id="site-search" name="query" placeholder="Пошук товарів" autocomplete="off">
       <button class="button button--primary search-form__button" type="submit">Знайти</button>
     </form>
   </header>
@@ -42,13 +42,13 @@
       <form class="filters__form" id="filters-form" action="./index.html" method="get" role="search">
         <p class="filters__field filters__field--search">
           <label for="filter-query">Пошук за назвою</label>
-          <input type="search" id="filter-query" name="q" placeholder="Наприклад, томат" autocomplete="off">
+          <input type="search" id="filter-query" name="query" placeholder="Наприклад, томат" autocomplete="off">
         </p>
 
         <p class="filters__field filters__field--sort">
           <label for="filter-sort">Сортування</label>
           <select id="filter-sort" name="sort">
-            <option value="name-asc">За назвою (А–Я)</option>
+            <option value="title-asc">За назвою (А–Я)</option>
             <option value="price-asc">Спочатку дешевші</option>
             <option value="price-desc">Спочатку дорожчі</option>
             <option value="date-desc">Спочатку нові надходження</option>
@@ -87,7 +87,7 @@
 
     <section class="catalog" id="catalog" aria-labelledby="catalog-title">
       <h2 id="catalog-title">Товари</h2>
-      <p class="catalog__count">Знайдено товарів: <output id="catalog-count" form="filters-form">0</output></p>
+      <p class="catalog__count" id="catalog-count" aria-live="polite">Знайдено 0 товарів</p>
 
       <noscript>
         <p class="catalog__noscript">Каталог будується засобами JavaScript. Увімкніть JavaScript у браузері, щоб побачити товари.</p>

@@ -20,11 +20,14 @@ export function createEmptyState(message = EMPTY_MESSAGE) {
  * Замінює вміст списку одним викликом replaceChildren і повертає
  * кількість відрендерених карток (0 - показано порожній стан).
  */
-export function renderCatalog(items, list, template, baseHref) {
+export function renderCatalog(items, list, template, baseHref, options = {}) {
+  const { favorites = new Set(), emptyMessage = EMPTY_MESSAGE } = options;
   if (items.length === 0) {
-    list.replaceChildren(createEmptyState());
+    list.replaceChildren(createEmptyState(emptyMessage));
     return 0;
   }
-  list.replaceChildren(...items.map((item) => createCard(item, template, baseHref)));
+  list.replaceChildren(...items.map((item) => createCard(item, template, baseHref, {
+    favorite: favorites.has(item.id),
+  })));
   return items.length;
 }

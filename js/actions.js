@@ -28,11 +28,11 @@ export function countFavorites(list) {
 }
 
 /**
- * Створює обробник клацань для списку каталогу. Після зміни вибраного
- * викликає onFavoritesChange з новою кількістю: що робити з нею
- * (оновити лічильник у шапці), вирішує точка входу.
+ * Створює обробник клацань для списку каталогу. Після натискання «У вибране»
+ * викликає onFavoriteToggle(id, pressed): точка входу оновлює набір
+ * вибраних товарів і лічильник, тож вибране переживає повторні рендери.
  */
-export function createCatalogClickHandler(onFavoritesChange) {
+export function createCatalogClickHandler(onFavoriteToggle) {
   return function handleCatalogClick(event) {
     const button = event.target.closest('[data-action]');
     if (button === null || !event.currentTarget.contains(button)) {
@@ -40,8 +40,8 @@ export function createCatalogClickHandler(onFavoritesChange) {
     }
     const card = button.closest('.product-card');
     if (button.dataset.action === 'favorite') {
-      toggleFavorite(button);
-      onFavoritesChange(countFavorites(event.currentTarget));
+      const pressed = toggleFavorite(button);
+      onFavoriteToggle(Number(card.dataset.id), pressed);
     } else if (button.dataset.action === 'toggle-description') {
       toggleDescription(button, card);
     }

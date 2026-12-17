@@ -14,7 +14,12 @@ import {
   formatQuantity,
 } from './format.js';
 
-export function createCard(item, template, baseHref) {
+/**
+ * options.favorite - чи товар у вибраному (стан кнопки «У вибране»
+ * зберігається в точці входу й переживає повторні рендери).
+ */
+export function createCard(item, template, baseHref, options = {}) {
+  const { favorite = false } = options;
   const fragment = template.content.cloneNode(true);
   const card = fragment.querySelector('.product-card');
   const detailsUrl = buildDetailsUrl(item.id, baseHref);
@@ -42,7 +47,9 @@ export function createCard(item, template, baseHref) {
   toggle.setAttribute('aria-controls', description.id);
   toggle.querySelector('.visually-hidden').textContent = `: ${item.title}`;
 
-  card.querySelector('[data-action="favorite"] .visually-hidden').textContent = `: ${item.title}`;
+  const favoriteButton = card.querySelector('[data-action="favorite"]');
+  favoriteButton.setAttribute('aria-pressed', String(favorite));
+  favoriteButton.querySelector('.visually-hidden').textContent = `: ${item.title}`;
 
   const category = card.querySelector('.product-card__category');
   category.dataset.category = item.category; // колір бейджа з ЛР 5
