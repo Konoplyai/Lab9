@@ -95,3 +95,41 @@ export function applyFilters(items, state) {
   const available = filterByAvailability(inCategory, state.inStock);
   return available.toSorted(getComparator(state.sort));
 }
+
+/* ---------- Статистика ---------- */
+
+/**
+ * Статистика за один прохід reduce: кількість, середня, найнижча й
+ * найвища ціна, кількість у наявності. Для порожнього масиву середнє,
+ * мінімум і максимум - null (а не NaN чи нескінченності): граничний
+ * випадок обробляє функція обчислення, а не код відображення.
+ */
+export function calculateStats(items) {
+  const initial = { count: 0, total: 0, min: Infinity, max: -Infinity, inStock: 0 };
+  const acc = items.reduce((result, item) => ({
+    count: result.count + 1,
+    total: result.total + item.price,
+    min: Math.min(result.min, item.price),
+    max: Math.max(result.max, item.price),
+    inStock: result.inStock + (item.inStock ? 1 : 0),
+  }), initial);
+  return {
+    count: acc.count,
+    average: acc.count === 0 ? null : acc.total / acc.count,
+    min: acc.count === 0 ? null : acc.min,
+    max: acc.count === 0 ? null : acc.max,
+    inStock: acc.inStock,
+  };
+}
+
+/**
+ * Кількість товарів у кожній категорії. Початкове значення акумулятора -
+ * усі категорії з нулями, тож категорія без товарів теж є в результаті (0).
+ */
+export function countByCategory(items, categories) {
+  const initial = Object.fromEntries(categories.map((code) => [code, 0]));
+  return items.reduce((counts, item) => ({
+    ...counts,
+    [item.category]: (counts[item.category] ?? 0) + 1,
+  }), initial);
+}
