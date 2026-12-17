@@ -22,7 +22,7 @@
 ## Структура
 
 ```
-Lab8/
+Lab9/
 ├── index.html
 ├── details.html
 ├── about.html
@@ -45,13 +45,27 @@ Lab8/
 
 Ілюстрації товарів і відео створено для цього проєкту на основі емодзі зі шрифту Segoe UI Emoji (Microsoft, Windows); фото зі сторонніх сайтів не використовуються.
 
+## Пошук, фільтри, сортування й статистика (ЛР 9)
+
+Сторінка каталогу живе за формулою `відображення = render(applyFilters(дані, стан))`. Стан - один об'єкт `{ query, category, inStock, sort }`, ключі збігаються з атрибутами `name` полів форми фільтрів; він синхронізується з адресою (`index.html?query=…&category=…&sort=…`), тож відфільтрований каталог можна відкрити за посиланням.
+
+| Модуль | Що робить |
+|---|---|
+| `js/collection.js` | чисті функції: `normalize`, `filterByQuery`, `filterByCategory`, `filterByAvailability`, функції порівняння (`Intl.Collator('uk-UA')` для назв), `getComparator`, `applyFilters` (через `toSorted`, без зміни даних), `calculateStats` і `countByCategory` на `reduce` |
+| `js/filters.js` | `DEFAULT_STATE`, `readFilterState` (FormData), `parseFilterState` і `buildFilterUrl` (адреса), `writeFilterState`, `describeEmptyResult` |
+| `js/debounce.js` | відкладений виклик для поля пошуку (250 мс) |
+| `js/highlight.js` | `createHighlightedText` - виділення збігу елементом `<mark>` без `innerHTML` |
+| `js/stats.js` | `renderStats` - панель статистики `<dl>` |
+
+Даних - 14 товарів; категорія «Теплиці та укриття» поки без товарів (перевірка порожнього стану).
+
 ## JavaScript (ЛР 8)
 
 Каталог і сторінка деталей будуються з масиву `js/data.js` за шаблонами `<template>`. Дані виводяться лише через `textContent`, властивості й атрибути, `innerHTML` не використовується.
 
 | Модуль | Що робить | Експортує |
 |---|---|---|
-| `js/data.js` | масив із 8 товарів (поля - зі словника моделі) | `products` |
+| `js/data.js` | масив товарів (поля - зі словника моделі) | `products` |
 | `js/dom.js` | обов'язкові елементи сторінки | `requireElement` |
 | `js/format.js` | чисті функції форматування (Intl) | `formatPrice`, `formatQuantity`, `formatDate`, `pluralize`, `formatFavoritesCount`, `formatCategory`, `formatAvailability`, `buildDetailsUrl`, `buildImagePath`, `PRODUCT_FORMS` |
 | `js/card.js` | картка з шаблону | `createCard` |
@@ -101,4 +115,4 @@ Lab8/
 
 ## Сайт
 
-https://konoplyai.github.io/Lab8/
+https://konoplyai.github.io/Lab9/
