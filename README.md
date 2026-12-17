@@ -1,0 +1,104 @@
+# Грядка — сайт каталогу товарів для саду й городу
+
+**Клієнтські технології Web-програмування. Лабораторна робота №9.** Обробка колекцій та маніпуляції DOM: пошук, фільтрація, сортування та статистика каталогу.
+
+Виконав: Конопля Іван, ІН-42/1.
+
+## Сторінки
+
+| Файл | Що на сторінці |
+|---|---|
+| `index.html` | каталог із 8 карток (з ЛР 2); назва товару — посилання на сторінку деталей |
+| `details.html` | деталі товару + **форма відгуку** (email, tel з `pattern`, оцінка 1–5, `datalist`, згода): хлібні крихти, «На цій сторінці», `<picture>` (WebP + JPEG), `<dl>`, дві таблиці з `scope` |
+| `admin.html` | навчальна імітація адмінки: таблиця товарів (`caption`, `scope`), форма додавання (2 `fieldset`, `pattern`, `min`/`max`/`step`, `file` з `accept`) |
+| `admin-edit.html` | та сама форма, заповнена даними товару (`value`, `selected`, `checked`, вміст `textarea`), приховане `id` |
+| `404.html` | сторінка «Сторінку не знайдено» (GitHub Pages показує її для неіснуючих адрес); на ній видно, що підвал притиснутий до низу вікна |
+| `about.html` | мета проєкту, `<ol>` і `<ul>`, відео (WebM + MP4) із субтитрами, FAQ на `<details name="faq">`, `<address>` |
+
+Спільні для всіх сторінок: посилання «Перейти до основного вмісту», шапка з меню (`aria-label="Основна навігація"`, `aria-current="page"`), підвал, піктограма сайту. Усі сторінки оформлено однією таблицею стилів [css/main.css](css/main.css): каскадні шари, дизайн-токени, BEM-класи, світла й темна тема (за налаштуванням системи).
+
+Словник полів моделі — у файлі [docs/model.md](docs/model.md). Форми надсилаються методом GET. З ЛР 8 каталог і сторінку деталей будує JavaScript (ES-модулі в `js/`); відкривати сайт потрібно через локальний сервер, а не `file://`.
+
+## Структура
+
+```
+Lab8/
+├── index.html
+├── details.html
+├── about.html
+├── admin.html
+├── admin-edit.html
+├── docs/model.md
+├── css/
+│   └── main.css
+├── favicon.ico
+├── images/
+│   ├── favicon.svg
+│   └── products/        (по 2 розміри × 2 формати кожного зображення)
+└── media/
+    ├── sowing.webm, sowing.mp4   (відео 20 с, 640×360, без звуку)
+    ├── sowing.uk.vtt             (субтитри українською)
+    └── sowing-poster.jpg
+```
+
+## Джерела медіа
+
+Ілюстрації товарів і відео створено для цього проєкту на основі емодзі зі шрифту Segoe UI Emoji (Microsoft, Windows); фото зі сторонніх сайтів не використовуються.
+
+## JavaScript (ЛР 8)
+
+Каталог і сторінка деталей будуються з масиву `js/data.js` за шаблонами `<template>`. Дані виводяться лише через `textContent`, властивості й атрибути, `innerHTML` не використовується.
+
+| Модуль | Що робить | Експортує |
+|---|---|---|
+| `js/data.js` | масив із 8 товарів (поля - зі словника моделі) | `products` |
+| `js/dom.js` | обов'язкові елементи сторінки | `requireElement` |
+| `js/format.js` | чисті функції форматування (Intl) | `formatPrice`, `formatQuantity`, `formatDate`, `pluralize`, `formatFavoritesCount`, `formatCategory`, `formatAvailability`, `buildDetailsUrl`, `buildImagePath`, `PRODUCT_FORMS` |
+| `js/card.js` | картка з шаблону | `createCard` |
+| `js/catalog.js` | рендер списку й порожній стан | `renderCatalog`, `createEmptyState` |
+| `js/actions.js` | дії «У вибране» й «Показати опис», один делегований обробник | `createCatalogClickHandler`, `toggleFavorite`, `toggleDescription`, `countFavorites` |
+| `js/details.js` | сторінка деталей за `?id=` і стан «Позицію не знайдено» | `findProduct`, `buildPageTitle`, `createProductView`, `renderProduct`, `updateBreadcrumbs` |
+| `js/main.js` | точка входу каталогу | - |
+| `js/details-page.js` | точка входу сторінки деталей | - |
+
+Запуск локально: `python -m http.server` у папці проєкту, далі http://localhost:8000/.
+
+## Компонування Grid (ЛР 7)
+
+Правила - в окремому блоці шару `components` після блоку Flexbox у [css/main.css](css/main.css). Медіазапитів для ширини немає.
+
+| Компонент | Сітка |
+|---|---|
+| каркас `body.page` | області `header`, `main`, `aside`, `footer`; рядки `auto 1fr auto auto`, стовпець `minmax(0, 1fr)`, `min-block-size: 100dvh` |
+| каталог `.catalog__list` | `repeat(auto-fill, minmax(min(100%, 17rem), 1fr))`; порожній стан `.catalog__empty` - `grid-column: 1 / -1` |
+| картка | підсітка на двох рівнях (`li` і `article`), `grid-row: span 4`: назва, зображення, опис, нижня частина |
+| деталі `.product` | `repeat(auto-fit, ...)`, не більше двох стовпців; усе, крім зображення й характеристик, `grid-column: 1 / -1` |
+| характеристики `.product__details` | `fit-content(45%) minmax(0, 1fr)`, пари `div` - підсітка за стовпцями, `::before` на всю ширину |
+| форми `.form`, `.form__group` | `repeat(auto-fill, minmax(min(100%, 15rem), 1fr))`; `textarea`, прапорці, групи перемикачів і кнопки - на всю ширину |
+
+На Flexbox лишилися шапка, меню, хлібні крихти, панель фільтрів і чипи, нижня частина картки, групи кнопок і дії в таблиці. Таблиці лишаються таблицями.
+
+## Компонування Flexbox (ЛР 6)
+
+Правила компонування зібрано в окремому блоці шару `components` наприкінці [css/main.css](css/main.css). Відступи між елементами - лише через `gap`, `order` і зворотні напрямки не використовуються.
+
+| Компонент | Напрямок | Перенесення | Вирівнювання |
+|---|---|---|---|
+| шапка `.site-header` | рядок | так | `align-items: center`, пошук притиснутий `margin-inline-start: auto` |
+| меню `.site-nav__list` | рядок | так | `gap` |
+| хлібні крихти `.breadcrumbs__list` | рядок | так | роздільник усередині пункту, тому не відривається |
+| підвал `.site-footer` | рядок | так | `justify-content: space-between`, копірайт `flex-basis: 100%` |
+| панель фільтрів `.filters__form` | рядок | так | `align-items: flex-end`, кнопки `margin-inline-start: auto` |
+| чипи категорій `.chips` | рядок | так | перемикачі `name="category"` приховані візуально, стан через `:has()` |
+| перелік карток `.catalog__list` | рядок | так | `flex: 1 1 17rem` (у ЛР 7 буде Grid) |
+| картка `.product-card` | стовпчик | ні | нижня частина `margin-block-start: auto` |
+| деталі `.product__overview` | рядок | так | зображення `flex: 3 1 22rem`, характеристики `flex: 2 1 20rem` |
+| пара в `.product__detail` | рядок | так | назви `flex: 0 0 9rem`, `align-items: baseline` |
+| оцінка `.form__options`, кнопки `.form__actions` | рядок | так | `gap` |
+| дії в таблиці `.row-actions` | рядок | ні | `gap`, таблиця лишається таблицею |
+
+На ширині 320 px жодна сторінка не має горизонтальної прокрутки: широкі таблиці прокручуються у власному блоці `.table-scroll`.
+
+## Сайт
+
+https://konoplyai.github.io/Lab8/
