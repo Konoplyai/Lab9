@@ -13,13 +13,15 @@ import {
   formatPrice,
   formatQuantity,
 } from './format.js';
+import { createHighlightedText } from './highlight.js';
 
 /**
  * options.favorite - чи товар у вибраному (стан кнопки «У вибране»
- * зберігається в точці входу й переживає повторні рендери).
+ * зберігається в точці входу й переживає повторні рендери);
+ * options.query - пошуковий запит для виділення збігу в назві.
  */
 export function createCard(item, template, baseHref, options = {}) {
-  const { favorite = false } = options;
+  const { favorite = false, query = '' } = options;
   const fragment = template.content.cloneNode(true);
   const card = fragment.querySelector('.product-card');
   const detailsUrl = buildDetailsUrl(item.id, baseHref);
@@ -28,7 +30,7 @@ export function createCard(item, template, baseHref, options = {}) {
   card.dataset.id = String(item.id);
 
   const titleLink = card.querySelector('.product-card__link');
-  titleLink.textContent = item.title;
+  titleLink.replaceChildren(...createHighlightedText(item.title, query));
   titleLink.href = detailsUrl;
 
   const image = card.querySelector('.product-card__image');

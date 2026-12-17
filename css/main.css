@@ -58,6 +58,7 @@
     --color-focus: #b54a00;       /* обведення фокуса */
     --color-error: #b3261e;       /* помилка у формі */
     --color-unavailable: #6b6f6b; /* товар, якого немає в наявності */
+    --color-mark: #ffe58f;        /* виділення знайденого фрагмента (ЛР 9) */
 
     /* Бейджі категорій */
     --badge-seeds: #fde7d9;
@@ -1510,6 +1511,27 @@
     margin: 0;
   }
 
+  /* --- Знайдений фрагмент назви (ЛР 9): світле жовте тло, текст
+     основного кольору - контраст як у звичайного тексту --- */
+  .product-card__title mark {
+    padding-inline: 0.1em;
+    border-radius: var(--radius-s);
+    background-color: var(--color-mark);
+    color: var(--color-text);
+  }
+
+  /* --- Контекстний порожній стан з кнопкою скидання --- */
+  .catalog__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-m);
+  }
+
+  .catalog__empty-text {
+    margin: 0;
+  }
+
   /* --- кінець блоку ЛР 8 --- */
 }
 
@@ -1530,6 +1552,7 @@
       --color-focus: #ffb347;
       --color-error: #ff8f85;
       --color-unavailable: #9aa09a;
+      --color-mark: #6b5a12;
 
       --badge-seeds: #4a2c1f;
       --badge-seedlings: #23402a;

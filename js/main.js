@@ -21,6 +21,7 @@ import {
 } from './filters.js';
 
 const SEARCH_DELAY_MS = 250;
+const NO_PRODUCTS_MESSAGE = 'У каталозі поки немає товарів.';
 
 const form = requireElement('#filters-form');
 const list = requireElement('#catalog-list');
@@ -37,9 +38,13 @@ writeFilterState(form, state);
 /** Єдина функція оновлення: обробка даних за станом і повний рендер. */
 function update() {
   const items = applyFilters(products, state);
+  const hasProducts = products.length > 0;
   renderCatalog(items, list, template, window.location.href, {
     favorites,
-    emptyMessage: describeEmptyResult(state),
+    query: state.query,
+    // Якщо товарів немає взагалі, скидати фільтри безглуздо - повідомлення без кнопки
+    emptyMessage: hasProducts ? describeEmptyResult(state) : NO_PRODUCTS_MESSAGE,
+    resetFormId: hasProducts ? form.id : null,
   });
   renderStats(statsList, calculateStats(items), countByCategory(items, CATEGORY_CODES));
   foundCount.textContent = formatFoundCount(items.length);
@@ -75,7 +80,13 @@ form.addEventListener('submit', (event) => {
 
 // Під час події reset поля ще мають старі значення, тому стан - з константи
 form.addEventListener('reset', () => {
+  const resetFromEmptyState = list.contains(document.activeElement);
   setState({ ...DEFAULT_STATE });
+  // Кнопка скидання в порожньому стані зникла разом зі старим рендером:
+  // повертаємо фокус у поле пошуку, а не губимо його на <body>
+  if (resetFromEmptyState) {
+    form.elements.query.focus();
+  }
 });
 
 list.addEventListener('click', createCatalogClickHandler((id, pressed) => {
